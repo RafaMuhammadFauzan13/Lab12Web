@@ -8,7 +8,7 @@ $artikel = $db->getArtikel($id);
 if (!$artikel) {
     http_response_code(404);
     echo "<h2>Data tidak tersedia</h2>";
-    echo '<p><a href="/lab10_php_oop/artikel/index">Kembali</a></p>';
+    echo '<p><a href="/lab11_php_oop/artikel/index">Kembali</a></p>';
     return;
 }
 
@@ -31,14 +31,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$errors) {
         if ($db->updateArtikel($id, $old["judul"], (int)$old["id_kategori"], $old["status"],
                 $old["tag"], $old["isi"])) {
-            header("Location: /lab10_php_oop/artikel/index");
+            header("Location: /lab11_php_oop/artikel/index");
             exit;
         }
         $errors[] = "Data gagal diubah.";
     }
 }
 
-$form = bentukFormArtikel("/lab10_php_oop/artikel/ubah?id=" . $id, $opsiKategori, $old);
+$form = bentukFormArtikel("/lab11_php_oop/artikel/ubah?id=" . $id, $opsiKategori, $old);
 ?>
 <h2>Ubah Artikel</h2>
 <?php tampilkanErrorArtikel($errors); ?>

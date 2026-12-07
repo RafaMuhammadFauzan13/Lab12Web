@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $db = new Database();
         try {
             if ($db->insertKategori($nama)) {
-                header("Location: /lab10_php_oop/kategori/index");
+                header("Location: /lab11_php_oop/kategori/index");
                 exit;
             }
             $errors[] = "Data gagal disimpan.";
@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$form = new Form("/lab10_php_oop/kategori/tambah", "Simpan");
+$form = new Form("/lab11_php_oop/kategori/tambah", "Simpan");
 $form->addField("nama_kategori", "Nama Kategori", "text", [], $nama, true);
 ?>
 <h2>Tambah Kategori</h2>

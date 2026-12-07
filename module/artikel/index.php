@@ -4,7 +4,7 @@ $daftar = $db->getAllArtikel();
 $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, "UTF-8");
 ?>
 <h2>Data Artikel</h2>
-<p><a href="/lab10_php_oop/artikel/tambah">Tambah Artikel</a></p>
+<p><a href="/lab11_php_oop/artikel/tambah">Tambah Artikel</a></p>
 <table>
     <tr>
         <th>Judul</th>
@@ -23,8 +23,8 @@ $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, "UTF-8");
             <td><?= $e($row['tag']) ?></td>
             <td><?= $e($row['dibuat']) ?></td>
             <td>
-                <a href="/lab10_php_oop/artikel/ubah?id=<?= (int)$row['id_artikel'] ?>">Ubah</a>
-                <form method="post" action="/lab10_php_oop/artikel/hapus"
+                <a href="/lab11_php_oop/artikel/ubah?id=<?= (int)$row['id_artikel'] ?>">Ubah</a>
+                <form method="post" action="/lab11_php_oop/artikel/hapus"
                       onsubmit="return confirm('Hapus artikel ini?')">
                     <input type="hidden" name="id" value="<?= (int)$row['id_artikel'] ?>">
                     <button type="submit">Hapus</button>

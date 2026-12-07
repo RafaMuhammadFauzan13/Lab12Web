@@ -17,14 +17,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $db = new Database();
         if ($db->insertBarang($old["kategori"], $old["nama"], $gambar,
                 (int)$old["harga_beli"], (int)$old["harga_jual"], (int)$old["stok"])) {
-            header("Location: /lab10_php_oop/barang/index");
+            header("Location: /lab11_php_oop/barang/index");
             exit;
         }
         $errors[] = "Data gagal disimpan.";
     }
 }
 
-$form = new Form("/lab10_php_oop/barang/tambah", "Simpan", true);
+$form = new Form("/lab11_php_oop/barang/tambah", "Simpan", true);
 $form->addField("nama", "Nama Barang", "text", [], $old["nama"]);
 $form->addField("kategori", "Kategori", "select", kategoriBarang(), $old["kategori"]);
 $form->addField("harga_jual", "Harga Jual", "text", [], $old["harga_jual"]);

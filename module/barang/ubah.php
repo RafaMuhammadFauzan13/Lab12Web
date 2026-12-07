@@ -8,7 +8,7 @@ $barang = $db->getBarang($id);
 if (!$barang) {
     http_response_code(404);
     echo "<h2>Data tidak tersedia</h2>";
-    echo '<p><a href="/lab10_php_oop/barang/index">Kembali</a></p>';
+    echo '<p><a href="/lab11_php_oop/barang/index">Kembali</a></p>';
     return;
 }
 
@@ -31,14 +31,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$errors) {
         if ($db->updateBarang($id, $old["kategori"], $old["nama"], $gambar,
                 (int)$old["harga_beli"], (int)$old["harga_jual"], (int)$old["stok"])) {
-            header("Location: /lab10_php_oop/barang/index");
+            header("Location: /lab11_php_oop/barang/index");
             exit;
         }
         $errors[] = "Data gagal diubah.";
     }
 }
 
-$form = new Form("/lab10_php_oop/barang/ubah?id=" . $id, "Simpan", true);
+$form = new Form("/lab11_php_oop/barang/ubah?id=" . $id, "Simpan", true);
 $form->addField("nama", "Nama Barang", "text", [], $old["nama"]);
 $form->addField("kategori", "Kategori", "select", kategoriBarang(), $old["kategori"]);
 $form->addField("harga_jual", "Harga Jual", "text", [], $old["harga_jual"]);
@@ -50,6 +50,6 @@ $form->addField("file_gambar", "File Gambar", "file");
 <?php tampilkanError($errors); ?>
 <?php if (!empty($barang["gambar"])): ?>
 <p>Gambar saat ini:<br>
-<img src="/lab10_php_oop/gambar/<?= htmlspecialchars($barang["gambar"], ENT_QUOTES, "UTF-8") ?>" alt="gambar barang"></p>
+<img src="/lab11_php_oop/gambar/<?= htmlspecialchars($barang["gambar"], ENT_QUOTES, "UTF-8") ?>" alt="gambar barang"></p>
 <?php endif; ?>
 <?php $form->displayForm(); ?>

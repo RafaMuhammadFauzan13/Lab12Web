@@ -4,5 +4,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $db = new Database();
     $db->deleteArtikel($id);
 }
-header("Location: /lab10_php_oop/artikel/index");
+header("Location: /lab11_php_oop/artikel/index");
 exit;

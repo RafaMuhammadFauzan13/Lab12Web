@@ -6,7 +6,7 @@ $kategori = $db->getKategori($id);
 if (!$kategori) {
     http_response_code(404);
     echo "<h2>Data tidak tersedia</h2>";
-    echo '<p><a href="/lab10_php_oop/kategori/index">Kembali</a></p>';
+    echo '<p><a href="/lab11_php_oop/kategori/index">Kembali</a></p>';
     return;
 }
 
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$errors) {
         try {
             if ($db->updateKategori($id, $nama)) {
-                header("Location: /lab10_php_oop/kategori/index");
+                header("Location: /lab11_php_oop/kategori/index");
                 exit;
             }
             $errors[] = "Data gagal diubah.";
@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$form = new Form("/lab10_php_oop/kategori/ubah?id=" . $id, "Simpan");
+$form = new Form("/lab11_php_oop/kategori/ubah?id=" . $id, "Simpan");
 $form->addField("nama_kategori", "Nama Kategori", "text", [], $nama, true);
 ?>
 <h2>Ubah Kategori</h2>
