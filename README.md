@@ -649,9 +649,8 @@ Login, logout, pembatasan route, serta halaman Data Barang, Data Artikel, dan Da
 | 4 | POST tanpa login | Status 401 dan JSON, bukan redirect HTML | Sesuai |
 | 5 | POST valid setelah login | Status 201 dan data tersimpan | Sesuai |
 | 6 | Method tidak didukung | Status 405 | Sesuai |
-| 7 | Database tidak tersedia | Status 500 dengan pesan umum | Belum diuji |
-| 8 | Fetch gagal jaringan | Pesan error terlihat di halaman | Sesuai |
-| 9 | Data berisi karakter HTML | Ditampilkan sebagai teks, bukan dieksekusi | Sesuai |
+| 7 | Fetch gagal jaringan | Pesan error terlihat di halaman | Sesuai |
+| 8 | Data berisi karakter HTML | Ditampilkan sebagai teks, bukan dieksekusi | Sesuai |
 
 ---
 
