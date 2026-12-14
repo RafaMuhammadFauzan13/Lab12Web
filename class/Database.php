@@ -185,6 +185,35 @@ class Database
         return $stmt->execute();
     }
 
+    /* ---------- API Artikel (Praktikum 12) ---------- */
+
+    // Hanya kolom yang dibutuhkan API; id_artikel dialiaskan menjadi id
+    public function getAllArtikelApi()
+    {
+        $result = $this->conn->query(
+            "SELECT id_artikel AS id, judul, isi
+             FROM artikel
+             ORDER BY id_artikel DESC"
+        );
+        if ($result === false) {
+            throw new RuntimeException("Query artikel gagal: " . $this->conn->error);
+        }
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    // Mengembalikan id artikel baru, atau false jika gagal
+    public function insertArtikelApi($judul, $isi, $id_kategori = null, $status = 'publish', $tag = '')
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO artikel (judul, id_kategori, status, tag, isi) VALUES (?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param("sisss", $judul, $id_kategori, $status, $tag, $isi);
+        if (!$stmt->execute()) {
+            return false;
+        }
+        return $stmt->insert_id;
+    }
+
     /* ---------- Autentikasi (Praktikum 11) ---------- */
 
     public function findUserByEmail($email)
